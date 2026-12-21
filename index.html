@@ -1,257 +1,238 @@
-<!DOCTYPE html>
-<html lang="es/en">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RA TODO PAINTING LLC</title>
-  <link rel="icon" type="image/png" href="img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RA SOLO PAINTING LLC</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-  <header>
-    <div class="wrap">
-      <a class="logo" href="#">
-        <svg class="mark" viewBox="0 10 60 44" role="img" aria-label="RA SOLO PAINTING logo" width="60" height="44">
-          <g transform="translate(0 2)">
-            <rect x="25.5" y="12" width="9" height="38" rx="2.5" fill="#3A5F66" transform="rotate(-42 30 50)"/>
-            <rect x="25.5" y="16" width="9" height="34" rx="2.5" fill="#B58A3E" transform="rotate(-20 30 50)"/>
-            <rect x="25.5" y="16" width="9" height="34" rx="2.5" fill="#9A4E30"/>
-            <rect x="25.5" y="16" width="9" height="34" rx="2.5" fill="#38456B" transform="rotate(20 30 50)"/>
-            <rect x="25.5" y="10" width="9" height="40" rx="2.5" fill="#5F7050" transform="rotate(42 30 50)"/>
-          </g>
-        </svg>
-        RA SOLO PAINTING
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>RA SOLO PAINTING</span>
       </a>
-      <button type="button" class="lang" id="lang" aria-label="Language">ES / EN</button>
+      <button id="lang" class="lang-btn" type="button">ES / EN</button>
     </div>
   </header>
 
-  <main>
-    <div class="hero">
-      <div class="wrap">
-        <h1>
-          <span class="en">Exteriors that look new and hold up to Pacific Northwest rain.</span>
-          <span class="es">Exteriores que se ven nuevos y aguantan la lluvia del Noroeste del Pacífico.</span>
-        </h1>
-        <p>
-          <span class="en">Commercial and residential painting across the Pacific Northwest. Careful prep, clean lines, and a straight estimate.</span>
-          <span class="es">Pintura comercial y residencial en el Noroeste del Pacífico. Preparación cuidadosa, líneas limpias y un estimado claro.</span>
-        </p>
-        <p class="badge">
-          <span class="en">Licensed & Bonded LLC, free estimates</span>
-          <span class="es">LLC con licencia y fianza, estimados gratis</span>
-        </p>
-        <div class="btns">
-          <a class="btn" href="#contact">
-            <span class="en">Get a free estimate</span>
-            <span class="es">Pide un estimado gratis</span>
-          </a>
-          <a class="btn ghost" href="#work">
-            <span class="en">See our work</span>
-            <span class="es">Ver trabajos</span>
-          </a>
+  <main id="top">
+    <section class="photo-band hero" style="background-image: url('assets/hero-house.jpg');">
+      <div class="wrap hero-content">
+        <h1 data-i18n="heroTitle">Exteriors that look new and hold up to Pacific Northwest rain.</h1>
+        <p class="hero-sub" data-i18n="heroSub">Commercial and residential painting across the Pacific Northwest. Careful prep, clean lines, and a straight estimate.</p>
+        <div class="pill" data-i18n="pill">Licensed &amp; Bonded LLC, free estimates</div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#estimate" data-i18n="ctaEstimate">Get a free estimate</a>
+          <a class="btn btn-ghost" href="#how-band" data-i18n="ctaWork">See our work</a>
         </div>
       </div>
-    </div>
+    </section>
 
-    <section id="services">
+    <section class="photo-band" style="background-image: url('assets/services-bg.jpg');">
+      <div class="wrap cream-panel">
+        <h2 class="section-title" data-i18n="servicesTitle">Our services</h2>
+        <div class="services-grid">
+          <article class="service-card">
+            <h3>Exterior repaints</h3>
+            <p>Siding, trim, garage doors and entry doors, scraped, caulked, primed and finished.</p>
+          </article>
+          <article class="service-card service-card--orange">
+            <h3>Pressure washing</h3>
+            <p>Siding, decks, driveways and walkways cleaned before painting or on their own.</p>
+          </article>
+          <article class="service-card service-card--teal">
+            <h3>Interior painting</h3>
+            <p>Walls, ceilings, trim and doors with clean edges and protected floors.</p>
+          </article>
+          <article class="service-card service-card--gold">
+            <h3>Millwork</h3>
+            <p>Trim, casings, doors and shutters finished smooth and sharp.</p>
+          </article>
+          <article class="service-card service-card--green">
+            <h3>Commercial and residential</h3>
+            <p>Homes, offices and other commercial properties, with free estimates.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-band" class="photo-band" style="background-image: url('assets/project-patio.jpg');">
       <div class="wrap">
-        <h2>
-          <span class="en">Our services</span>
-          <span class="es">Nuestros servicios</span>
-        </h2>
-        <div class="grid">
-          <div class="card">
-            <h3>
-              <span class="en">Exterior repaints</span>
-              <span class="es">Pintura exterior</span>
-            </h3>
-            <p>
-              <span class="en">Siding, trim, garage doors and entry doors, scraped, caulked, primed and finished.</span>
-              <span class="es">Revestimiento, molduras, puertas de garaje y de entrada: raspado, sellado, imprimación y acabado.</span>
-            </p>
+        <div class="cream-panel">
+          <h2 class="section-title" data-i18n="howTitle">How it works</h2>
+          <div class="steps-grid">
+            <div class="step">
+              <span class="step-badge">1</span>
+              <h3>Ask for an estimate</h3>
+              <p>Send your address and a few photos.</p>
+            </div>
+            <div class="step">
+              <span class="step-badge">2</span>
+              <h3>We review the job</h3>
+              <p>You get a clear estimate, free.</p>
+            </div>
+            <div class="step">
+              <span class="step-badge">3</span>
+              <h3>We schedule and prep</h3>
+              <p>Surfaces get cleaned, repaired and primed first.</p>
+            </div>
+            <div class="step">
+              <span class="step-badge">4</span>
+              <h3>Final walkthrough</h3>
+              <p>We check the finish with you before we leave.</p>
+            </div>
           </div>
+        </div>
 
-          <div class="card">
-            <h3>
-              <span class="en">Interior painting</span>
-              <span class="es">Pintura interior</span>
-            </h3>
-            <p>
-              <span class="en">Walls, ceilings, trim and doors with clean edges and protected floors.</span>
-              <span class="es">Paredes, techos, molduras y puertas con bordes limpios y pisos protegidos.</span>
-            </p>
-          </div>
-
-          <div class="card">
-            <h3>
-              <span class="en">Pressure washing</span>
-              <span class="es">Lavado a presión</span>
-            </h3>
-            <p>
-              <span class="en">Siding, decks, driveways and walkways cleaned before painting or on their own.</span>
-              <span class="es">Revestimiento, terrazas, entradas y caminos limpios, antes de pintar o por separado.</span>
-            </p>
-          </div>
-
-          <div class="card">
-            <h3>
-              <span class="en">Millwork</span>
-              <span class="es">Carpintería y molduras</span>
-            </h3>
-            <p>
-              <span class="en">Trim, casings, doors and shutters finished smooth and sharp.</span>
-              <span class="es">Molduras, marcos, puertas y contraventanas con acabado liso y preciso.</span>
-            </p>
-          </div>
-
-          <div class="card">
-            <h3>
-              <span class="en">Commercial and residential</span>
-              <span class="es">Comercial y residencial</span>
-            </h3>
-            <p>
-              <span class="en">Homes, offices and other commercial properties, with free estimates.</span>
-              <span class="es">Casas, oficinas y otros locales comerciales, con estimados gratis.</span>
-            </p>
+        <div class="recent-bar">
+          <span class="recent-title" data-i18n="recentTitle">Recent projects</span>
+          <span id="recent-caption" class="recent-caption">Patio side, caulking and trim</span>
+          <div class="recent-controls">
+            <button id="prev-project" type="button" aria-label="Previous project">&lsaquo;</button>
+            <button id="next-project" type="button" aria-label="Next project">&rsaquo;</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="work">
+    <section class="referral-banner">
       <div class="wrap">
-        <h2>
-          <span class="en">Completed projects</span>
-          <span class="es">Proyectos realizados</span>
-        </h2>
-        <div class="grid">
-          <div class="card">
-            <h3>
-              <span class="en">Full exterior restoration</span>
-              <span class="es">Restauración exterior completa</span>
-            </h3>
-            <p>
-              <span class="en">Complete prep, siding repair, and multi-coat application to withstand wet winters.</span>
-              <span class="es">Preparación completa, reparación de revestimiento y aplicación de capas para resistir inviernos húmedos.</span>
-            </p>
+        <h2 data-i18n="refTitle">Refer a friend. You both save $100.</h2>
+        <p data-i18n="refBody">Your friend gets $100 off their job, and you get $100 off your next job with us. They just need to mention your name when they ask for an estimate.</p>
+        <a class="btn btn-gold" href="#estimate" data-i18n="refBtn">Ask for an estimate</a>
+      </div>
+    </section>
+
+    <section id="estimate" class="photo-band" style="background-image: url('assets/estimate-bg.jpg');">
+      <div class="wrap cream-panel estimate-grid">
+        <form id="estimate-form">
+          <h2 class="section-title" data-i18n="estTitle">Ask for an estimate</h2>
+          <p class="field" data-i18n="estBody">Send your address, the area to paint and a few photos. We reply with a clear estimate and set a time to visit.</p>
+          <p class="field" data-i18n="serving">Serving the Pacific Northwest.</p>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" required />
+            </div>
           </div>
-          <div class="card">
-            <h3>
-              <span class="en">Interior refresh</span>
-              <span class="es">Renovación de interiores</span>
-            </h3>
-            <p>
-              <span class="en">Clean lines, sharp trim transitions, and durable low-VOC finishes.</span>
-              <span class="es">Líneas limpias, acabados precisos en molduras y pinturas duraderas de bajo VOC.</span>
-            </p>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" />
+            </div>
+            <div class="field">
+              <label for="address">Address or city</label>
+              <input id="address" name="address" type="text" required />
+            </div>
           </div>
+
+          <div class="field">
+            <label for="referral">Referred by a friend or past client? (optional)</label>
+            <input id="referral" name="referral" type="text" />
+          </div>
+
+          <button class="btn btn-primary" type="submit" data-i18n="ctaEstimate">Get a free estimate</button>
+          <p class="form-status" aria-live="polite"></p>
+        </form>
+
+        <aside class="contact-box">
+          <h3>RA SOLO PAINTING LLC</h3>
+          <p>Phone / WhatsApp: <a href="tel:9297285532">(929) 728-5532</a></p>
+          <p>Facebook: <a href="#top">RA SOLO PAINTING</a></p>
+          <p>Instagram: <a href="#top">@rasolopaintinllc</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="photo-band" style="background-image: url('assets/faq-bg.jpg');">
+      <div class="wrap cream-panel">
+        <h2 class="section-title" data-i18n="faqTitle">Common questions</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Are estimates really free?</summary>
+            <p>Yes. We review the scope and give you a clear written estimate with no obligation.</p>
+          </details>
+          <details>
+            <summary>Do you paint homes and businesses?</summary>
+            <p>Yes, both residential exteriors/interiors and commercial properties.</p>
+          </details>
+          <details>
+            <summary>What happens if it rains?</summary>
+            <p>We pause exterior coating until surfaces are dry and weather windows are safe for adhesion.</p>
+          </details>
+          <details>
+            <summary>How long does a job take?</summary>
+            <p>Most residential exteriors take a few days to a week depending on prep, repairs, and weather.</p>
+          </details>
         </div>
       </div>
     </section>
 
-    <section id="how-it-works">
-      <div class="wrap">
-        <h2>
-          <span class="en">How it works</span>
-          <span class="es">Cómo trabajamos</span>
-        </h2>
-        <ol class="steps">
-          <li>
-            <strong>
-              <span class="en">Ask for an estimate</span>
-              <span class="es">Pide tu estimado</span>
-            </strong>
-            <span class="en">Send your address and a few photos.</span>
-            <span class="es">Envía tu dirección y algunas fotos.</span>
-          </li>
-          <li>
-            <strong>
-              <span class="en">We review the job</span>
-              <span class="es">Revisamos el trabajo</span>
-            </strong>
-            <span class="en">You get a clear estimate, free.</span>
-            <span class="es">Recibes un estimado claro, gratis.</span>
-          </li>
-          <li>
-            <strong>
-              <span class="en">We schedule and prep</span>
-              <span class="es">Agendamos y preparamos</span>
-            </strong>
-          </li>
-        </ol>
-      </div>
-    </section>
+    <section class="photo-band" style="background-image: url('assets/complaints-bg.jpg');">
+      <div class="wrap feedback-panel">
+        <h2 class="section-title" style="color:#fff;" data-i18n="fbTitle">Complaints, suggestions and ratings</h2>
+        <p class="field" data-i18n="fbSub">Tell us how we did. Your message goes straight to the owner, and we answer every one.</p>
 
-    <section id="reviews">
-      <div class="wrap">
-        <h2>
-          <span class="en">Customer reviews</span>
-          <span class="es">Opiniones de clientes</span>
-        </h2>
-        <div class="grid">
-          <div class="card">
-            <p>"
-              <span class="en">They painted our exterior siding and the finish is spotless. Best prep work we've seen.</span>
-              <span class="es">Pintaron el exterior de nuestra casa y el acabado es impecable. El mejor trabajo de preparación que hemos visto.</span>
-            "</p>
+        <form id="feedback-form">
+          <div class="field">
+            <label for="fb-type">This is a</label>
+            <select id="fb-type" name="type">
+              <option value="rating">Rating / Calificación</option>
+              <option value="suggestion">Suggestion / Sugerencia</option>
+              <option value="complaint">Complaint / Queja</option>
+            </select>
           </div>
-          <div class="card">
-            <p>"
-              <span class="en">Cleaned our driveway and painted the trim. Reliable, on time, and very professional.</span>
-              <span class="es">Limpiaron la entrada y pintaron las molduras. Confiables, puntuales y muy profesionales.</span>
-            "</p>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="contact">
-      <div class="wrap">
-        <h2>
-          <span class="en">Request a free estimate</span>
-          <span class="es">Solicita un estimado gratis</span>
-        </h2>
-        <form>
-          <label>
-            <span class="en">Name</span>
-            <span class="es">Nombre</span>
-            <input type="text" required>
-          </label>
-          <label>
-            <span class="en">Address or project location</span>
-            <span class="es">Dirección o ubicación del proyecto</span>
-            <input type="text" required>
-          </label>
-          <label>
-            <span class="en">Email or phone</span>
-            <span class="es">Correo o teléfono</span>
-            <input type="text" required>
-          </label>
-          <label>
-            <span class="en">Scope of work</span>
-            <span class="es">Descripción del trabajo</span>
-            <textarea rows="4" required></textarea>
-          </label>
-          <button type="submit" class="btn">
-            <span class="en">Send estimate request</span>
-            <span class="es">Enviar solicitud de estimado</span>
-          </button>
+          <div class="field">
+            <label>Your rating</label>
+            <div class="stars" role="group" aria-label="Rating">
+              <button type="button" class="star-btn" data-value="1">&#9733;</button>
+              <button type="button" class="star-btn" data-value="2">&#9733;</button>
+              <button type="button" class="star-btn" data-value="3">&#9733;</button>
+              <button type="button" class="star-btn" data-value="4">&#9733;</button>
+              <button type="button" class="star-btn" data-value="5">&#9733;</button>
+            </div>
+            <input id="rating-value" name="rating" type="hidden" value="5" />
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="fb-name">Name (optional)</label>
+              <input id="fb-name" name="name" type="text" />
+            </div>
+            <div class="field">
+              <label for="fb-phone">Phone (optional)</label>
+              <input id="fb-phone" name="phone" type="tel" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fb-msg">Your message</label>
+            <textarea id="fb-msg" name="message" rows="5" required></textarea>
+          </div>
+
+          <button class="btn btn-gold" type="submit" data-i18n="sendBtn">Send</button>
+          <p class="form-status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <p>&copy; RA SOLO PAINTING LLC. All rights reserved.</p>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; <span id="y">2026</span> RA SOLO PAINTING LLC &middot; Pacific Northwest</span>
+      <span><a href="#top">Facebook</a> &middot; <a href="#top">Instagram</a></span>
     </div>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
