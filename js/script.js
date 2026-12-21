@@ -1,145 +1,188 @@
 (function () {
-  var b = document.documentElement;
-  var h = document.getElementById('lang');
-  try {
-    var s = localStorage.getItem('l');
-    if ($ === 'en' || s === 'en') h.lang = s;
-  } catch (e) {}
+  const I18N = {
+    en: {
+      langLabel: "ES / EN",
+      heroTitle: "Exteriors that look new and hold up to Pacific Northwest rain.",
+      heroSub: "Commercial and residential painting across the Pacific Northwest. Careful prep, clean lines, and a straight estimate.",
+      pill: "Licensed & Bonded LLC, free estimates",
+      ctaEstimate: "Get a free estimate",
+      ctaWork: "See our work",
+      servicesTitle: "Our services",
+      howTitle: "How it works",
+      recentTitle: "Recent projects",
+      refTitle: "Refer a friend. You both save $100.",
+      refBody: "Your friend gets $100 off their job, and you get $100 off your next job with us. They just need to mention your name when they ask for an estimate.",
+      refBtn: "Ask for an estimate",
+      estTitle: "Ask for an estimate",
+      estBody: "Send your address, the area to paint and a few photos. We reply with a clear estimate and set a time to visit.",
+      serving: "Serving the Pacific Northwest.",
+      faqTitle: "Common questions",
+      fbTitle: "Complaints, suggestions and ratings",
+      fbSub: "Tell us how we did. Your message goes straight to the owner, and we answer every one.",
+      sendBtn: "Send",
+      sending: "Sending...",
+      sentOk: "Thank you! We received your message.",
+      sentErr: "Could not send right now. Please call or message us."
+    },
+    es: {
+      langLabel: "EN / ES",
+      heroTitle: "Exteriores que lucen nuevos y resisten la lluvia del Pacífico Noroeste.",
+      heroSub: "Pintura comercial y residencial en el Pacífico Noroeste. Buena preparación, líneas limpias y estimados claros.",
+      pill: "LLC con licencia y fianza, estimados gratis",
+      ctaEstimate: "Pedir estimado gratis",
+      ctaWork: "Ver trabajos",
+      servicesTitle: "Nuestros servicios",
+      howTitle: "Cómo funciona",
+      recentTitle: "Proyectos recientes",
+      refTitle: "Recomienda a un amigo. Ambos ahorran $100.",
+      refBody: "Tu amigo recibe $100 de descuento en su trabajo y tú $100 en el siguiente. Solo debe mencionar tu nombre al pedir estimado.",
+      refBtn: "Pedir estimado",
+      estTitle: "Pedir un estimado",
+      estBody: "Envía tu dirección, el área a pintar y algunas fotos. Te respondemos con un estimado claro y agendamos visita.",
+      serving: "Sirviendo al Pacífico Noroeste.",
+      faqTitle: "Preguntas frecuentes",
+      fbTitle: "Quejas, sugerencias y calificaciones",
+      fbSub: "Cuéntanos cómo trabajamos. Tu mensaje va directo al dueño y respondemos todos.",
+      sendBtn: "Enviar",
+      sending: "Enviando...",
+      sentOk: "¡Gracias! Recibimos tu mensaje.",
+      sentErr: "No se pudo enviar ahora. Llámanos o escríbenos."
+    }
+  };
 
-  if (h) {
-    h.onclick = function () {
-      h.lang = h.lang === 'en' ? 'es' : 'en';
-      try {
-        localStorage.setItem('l', h.lang);
-      } catch (e) {}
-    };
+  const PROJECTS = [
+    {
+      img: "assets/project-patio.jpg",
+      en: "Patio side, caulking and trim",
+      es: "Lateral de patio, sellado y molduras"
+    },
+    {
+      img: "assets/project-exterior.jpg",
+      en: "Full exterior repaint and garage doors",
+      es: "Repintado exterior completo y puertas de garaje"
+    },
+    {
+      img: "assets/project-deck.jpg",
+      en: "Deck & balcony prep and finish",
+      es: "Preparación y acabado de terraza y balcón"
+    }
+  ];
+
+  const langBtn = document.getElementById("lang");
+  let currentLang = "en";
+
+  try {
+    const saved = localStorage.getItem("site_lang");
+    if (saved === "es" || saved === "en") currentLang = saved;
+  } catch (_) {}
+
+  function applyLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    try {
+      localStorage.setItem("site_lang", lang);
+    } catch (_) {}
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (I18N[lang] && I18N[lang][key]) {
+        el.textContent = I18N[lang][key];
+      }
+    });
+
+    if (langBtn) langBtn.textContent = I18N[lang].langLabel;
+    renderProject(projectIdx);
   }
 
-  var y = document.getElementById('y');
+  if (langBtn) {
+    langBtn.addEventListener("click", () => {
+      applyLang(currentLang === "en" ? "es" : "en");
+    });
+  }
+
+  // Recent projects switcher over How-It-Works background
+  const howBand = document.getElementById("how-band");
+  const recentCaption = document.getElementById("recent-caption");
+  const prevBtn = document.getElementById("prev-project");
+  const nextBtn = document.getElementById("next-project");
+  let projectIdx = 0;
+
+  function renderProject(idx) {
+    const item = PROJECTS[idx];
+    if (!item) return;
+    if (howBand) howBand.style.backgroundImage = `url('${item.img}')`;
+    if (recentCaption) recentCaption.textContent = item[currentLang] || item.en;
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      projectIdx = (projectIdx - 1 + PROJECTS.length) % PROJECTS.length;
+      renderProject(projectIdx);
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      projectIdx = (projectIdx + 1) % PROJECTS.length;
+      renderProject(projectIdx);
+    });
+  }
+
+  // Star rating selector
+  const ratingInput = document.getElementById("rating-value");
+  const starBtns = Array.from(document.querySelectorAll(".star-btn"));
+  function setRating(val) {
+    if (ratingInput) ratingInput.value = String(val);
+    starBtns.forEach((btn) => {
+      const v = Number(btn.dataset.value);
+      btn.classList.toggle("active", v <= val);
+    });
+  }
+  starBtns.forEach((btn) => {
+    btn.addEventListener("click", () => setRating(Number(btn.dataset.value)));
+  });
+  setRating(5);
+
+  // Forms (replace endpoint URLs with your real FormSubmit/Formspree endpoint)
+  function bindForm(formId, endpoint) {
+    const form = document.getElementById(formId);
+    if (!form) return;
+    const status = form.querySelector(".form-status");
+    const submitBtn = form.querySelector('button[type="submit"]');
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = I18N[currentLang].sending;
+      }
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(data)
+        });
+        if (!res.ok) throw new Error("Request failed");
+        if (status) status.textContent = I18N[currentLang].sentOk;
+        form.reset();
+        setRating(5);
+      } catch (_) {
+        if (status) status.textContent = I18N[currentLang].sentErr;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent =
+            formId === "estimate-form" ? I18N[currentLang].ctaEstimate : I18N[currentLang].sendBtn;
+        }
+      }
+    });
+  }
+
+  bindForm("estimate-form", "https://formsubmit.co/ajax/TU_CORREO_AQUI");
+  bindForm("feedback-form", "https://formsubmit.co/ajax/TU_CORREO_AQUI");
+
+  const y = document.getElementById("y");
   if (y) y.textContent = String(new Date().getFullYear());
 
-  var REVIEWS = [];
-  (function () {
-    var l = document.getElementById('rvl');
-    var sec = document.getElementById('reviews');
-    if (!l || !sec || !REVIEWS.length) return;
-    REVIEWS.forEach(function (r) {
-      var c = document.createElement('figure');
-      c.className = 'rc';
-      var st = document.createElement('div');
-      st.className = 'st';
-      st.textContent = '*****'.slice(0, r.s || 5);
-      var q = document.createElement('blockquote');
-      q.textContent = r.t;
-      var p = document.createElement('figcaption');
-      p.textContent = r.n + (r.c ? ', ' + r.c : '');
-      c.appendChild(st);
-      c.appendChild(q);
-      c.appendChild(p);
-      sec.appendChild(c);
-    });
-    sec.hidden = false;
-  })();
-
-  function carouselLogi() {
-    var car = document.getElementById('carousel-silde3');
-    var dataContainer = document.querySelector('.carousel-dots3');
-    var btnNext = document.querySelector('.carousel-btn.next');
-    var btnPrev = document.querySelector('.carousel-btn.prev');
-    var currentIndex = 0;
-    var timer;
-
-    if (dataContainer && dataContainer.children.length) {
-      for (var i = 0; i < dataContainer.children.length; i++) {
-        var dot = document.createElement('button');
-        dot.className = 'dot ' + (i === 0 ? 'active' : '');
-        dot.dataset.index = i;
-        dot.addEventListener('click', function () {
-          showSlide(Number(this.dataset.index));
-          restartTimer();
-        });
-        dataContainer.appendChild(dot);
-      }
-    }
-
-    function showSlide(index) {
-      if (!dataContainer || !dataContainer.children.length) return;
-      if (index >= dataContainer.children.length) index = 0;
-      if (index < 0) index = dataContainer.children.length - 1;
-      currentIndex = index;
-      for (var j = 0; j < dataContainer.children.length; j++) {
-        dataContainer.children[j].classList.toggle('active', j === currentIndex);
-      }
-    }
-
-    function nextSlide() {
-      showSlide(currentIndex + 1);
-    }
-
-    function prevSlide() {
-      showSlide(currentIndex - 1);
-    }
-
-    function restartTimer() {
-      clearInterval(timer);
-      timer = setInterval(nextSlide, 5000);
-    }
-
-    if (btnNext) btnNext.addEventListener('click', function () { nextSlide(); restartTimer(); });
-    if (btnPrev) btnPrev.addEventListener('click', function () { prevSlide(); restartTimer(); });
-    restartTimer();
-  }
-
-  function wireForm(id, url) {
-    var f = document.getElementById(id);
-    if (!f) return;
-    f.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var langEl = document.getElementById('lang');
-      var lang = langEl ? langEl.lang : 'en';
-
-      var fd = new FormData(f);
-      var obj = {};
-      fd.forEach(function (v, k) {
-        obj[k] = v;
-      });
-
-      var btn = f.querySelector('button[type="submit"]');
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = lang === 'es' ? 'Enviando...' : 'Sending...';
-      }
-
-      fetch(url || 'https://api.formsubmit.co/ajax/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(obj)
-      })
-        .then(function (r) {
-          if (!r.ok) throw new Error('WebForm error');
-          return r.json();
-        })
-        .then(function () {
-          var t = f.querySelector('p');
-          if (t) t.textContent = lang === 'es' ? '¡Gracias! Recibimos tu mensaje.' : 'Thank you! We received your message.';
-          f.reset();
-        })
-        .catch(function () {
-          var t = f.querySelector('p');
-          if (t) t.textContent = lang === 'es' ? 'No se pudo enviar. Llámanos al (503) 763-394.' : "Couldn't send. Please call (503) 763-3941.";
-        })
-        .finally(function () {
-          if (btn) {
-            btn.disabled = false;
-            btn.textContent = lang === 'es' ? 'Enviar solicitud de estimado' : 'Send estimate request';
-          }
-        });
-    });
-  }
-
-  wireForm('wf', 'New estimate request');
-  wireForm('ff', 'Feedback');
+  applyLang(currentLang);
 })();
