@@ -28,100 +28,99 @@
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:#1B2733;color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;padding-bottom:68px}
-h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Instrument Sans",system-ui,sans-serif;padding-bottom:68px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;line-height:1.03;margin:0;letter-spacing:-.025em}
 html[lang=en] .es,html[lang=es] .en{display:none}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--cedar);outline-offset:3px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 
 header{position:absolute;inset:0 0 auto;z-index:3;padding-top:env(safe-area-inset-top,0px)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;color:#fff}
-.logo{display:flex;align-items:center;gap:10px;font:800 18px "Bricolage Grotesque",sans-serif;letter-spacing:.01em;text-decoration:none}
-.mark{width:34px;height:26px;flex-shrink:0}
-.lang{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:6px 14px;font:600 14px inherit;cursor:pointer;backdrop-filter:blur(6px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:18px;color:#fff}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px "Bricolage Grotesque",sans-serif;text-decoration:none}
+.mark{width:38px;height:28px;flex-shrink:0}
+.lang{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:7px 16px;font:600 15px inherit;cursor:pointer;backdrop-filter:blur(6px)}
 
-.bgshow{position:fixed;inset:0;z-index:0}
+.hero{position:relative;min-height:90vh;min-height:90svh;display:flex;align-items:flex-end;color:#fff;background:#1B2733;overflow:hidden}
+.bgshow{position:absolute;inset:0;z-index:0}
 .bgshow figure{margin:0;position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
 .bgshow figure.on{opacity:1}
 .bgshow img{width:100%;height:100%;object-fit:cover;display:block}
 .bgshow figcaption{display:none}
-.bgshow::after{content:"";position:absolute;inset:0;background:rgba(27,39,51,.55);z-index:1}
-
-main{position:relative;z-index:2}
-
-.hero{position:relative;min-height:88vh;min-height:88svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-.hero .wrap{position:relative;z-index:2;padding-bottom:64px;padding-top:120px}
-.hero h1{font-size:clamp(34px,5.2vw,62px);max-width:16ch;margin-bottom:16px}
-.hero p{max-width:52ch;margin:0 0 14px;font-size:18px;opacity:.95}
-.badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:99px;font-size:14px;font-weight:600;margin-bottom:24px;backdrop-filter:blur(4px)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,29,39,.86) 0%,rgba(20,29,39,.38) 58%,rgba(20,29,39,.25) 100%);z-index:1}
+.hero .wrap{position:relative;z-index:2;padding-bottom:68px;padding-top:120px}
+.hero h1{font-size:clamp(44px,6.8vw,84px);max-width:15ch;margin-bottom:18px}
+.hero p{max-width:54ch;margin:0 0 16px;font-size:20px;opacity:.96}
+.badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:7px 16px;border-radius:99px;font-size:15px;font-weight:600;margin-bottom:24px}
 
 .btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:10px;background:var(--cedar);color:#fff;text-decoration:none;font-weight:600;transition:transform .15s ease,opacity .15s ease}
-.btn:hover{opacity:.92;transform:translateY(-1px)}
-.btn.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.55);color:#fff;backdrop-filter:blur(4px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 24px;border-radius:10px;background:var(--cedar);color:#fff;text-decoration:none;font-weight:600;font-size:17px}
+.btn.ghost{background:rgba(20,29,39,.65);border:1px solid rgba(255,255,255,.65);color:#fff}
+.btn.gold{background:var(--gold);color:var(--ink)}
 
-section{
-  max-width:960px;
-  width:calc(100% - 32px);
-  margin:36px auto;
-  padding:52px 28px;
-  background:rgba(251,243,228,.94);
-  border:1px solid var(--line);
-  border-radius:20px;
-  box-shadow:0 16px 40px rgba(0,0,0,.22);
-  backdrop-filter:blur(6px);
-}
-section .wrap{padding:0}
-section h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:24px}
+section{padding:84px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:28px}
 
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.svc>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
-.svc h3{font-size:21px;margin-bottom:8px;color:var(--ink)}
-.svc p{margin:0;color:var(--muted);font-size:16px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.svc>div{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--cedar);border-radius:12px;padding:24px}
+.svc>div:nth-child(2){border-top-color:var(--teal)}
+.svc>div:nth-child(3){border-top-color:var(--slate)}
+.svc>div:nth-child(4){border-top-color:var(--gold)}
+.svc>div:nth-child(5){border-top-color:var(--green)}
+.svc h3{font-size:23px;margin-bottom:10px}
+.svc p{margin:0;color:var(--muted);font-size:17px}
 
-.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;counter-reset:st}
-.steps li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;position:relative}
-.steps li::before{counter-increment:st;content:"0" counter(st);font:800 14px "Bricolage Grotesque",sans-serif;color:var(--cedar);display:block;margin-bottom:8px}
-.steps b{display:block;font-size:19px;margin-bottom:6px}
-.steps span{color:var(--muted);font-size:15.5px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:st}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
+.steps li::before{counter-increment:st;content:counter(st);display:grid;place-items:center;width:36px;height:36px;border-radius:99px;background:var(--slate);color:#fff;font:700 17px "Bricolage Grotesque",sans-serif;margin-bottom:14px}
+.steps b{display:block;font-size:21px;margin-bottom:6px}
+.steps span{color:var(--muted);font-size:16.5px}
 
-.work{background:rgba(245,233,211,.94)}
-.cap{color:var(--muted);font-weight:500;min-height:1.6em;margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-.grid button{padding:0;border:0;background:none;border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;display:block}
-.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
-.grid button:hover img{transform:scale(1.04)}
+.work{padding:0;border-bottom:0;background:#1B2733}
+.showcase{position:relative;min-height:68vh;display:flex;align-items:flex-end;overflow:hidden}
+.showcase img.main-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.showcase .wrap{position:relative;z-index:2;padding:36px 24px}
+.pill-bar{display:inline-flex;flex-wrap:wrap;align-items:center;gap:14px;background:rgba(255,255,255,.95);color:var(--ink);padding:14px 20px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.pill-bar strong{font-family:"Bricolage Grotesque",sans-serif;font-size:24px}
+.cap{color:var(--muted);font-size:16px;margin:0}
+.thumbs{background:var(--bg);padding:28px 0 64px;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.grid button{padding:0;border:0;background:none;border-radius:10px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;display:block}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
 
-.ref{background:rgba(31,42,68,.94);color:#fff;border-color:rgba(255,255,255,.15)}
-.ref h2{color:#fff}
-.ref p{max-width:56ch;opacity:.92}
+.ref{background:var(--cedar);color:#fff;border-bottom:0}
+.ref h2{color:#fff;font-size:clamp(38px,5.2vw,60px)}
+.ref p{max-width:58ch;font-size:20px;opacity:.97}
 
-.area{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:start}
-@media(max-width:820px){.area{grid-template-columns:1fr}}
-.note{color:var(--muted);font-size:15px;margin-top:0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
-.card h3{font-size:22px;margin-bottom:14px}
-.card p{margin:10px 0;font-size:16px}
-.card a{color:var(--slate);font-weight:600;text-decoration:none}
-.card a:hover{text-decoration:underline}
+.area{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:stretch}
+@media(max-width:860px){.area{grid-template-columns:1fr}}
+.note{color:var(--muted);font-size:16px;margin-top:0}
+.card{background:var(--slate);color:#fff;border-radius:14px;padding:34px;display:flex;flex-direction:column;justify-content:center}
+.card h3{font-size:28px;margin-bottom:18px;color:#fff}
+.card p{margin:12px 0;font-size:19px}
+.card a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
 form .h{grid-column:span 1}
 form .f,form .btns,form #st,form #st2{grid-column:1/-1}
 @media(max-width:600px){form{grid-template-columns:1fr}form .h{grid-column:1/-1}}
-label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
-input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--slate);border-color:transparent}
+label{display:block;font-weight:600;font-size:16px;margin-bottom:6px}
+input,select,textarea{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:17px}
 
-.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
-.faq summary{font-weight:700;cursor:pointer;list-style:none}
+.faq .wrap{max-width:820px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:700;font-size:19px;cursor:pointer;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
-.faq details p{margin:10px 0 0;color:var(--muted)}
+.faq details p{margin:12px 0 0;color:var(--muted);font-size:17px}
 
-.stars{border:0;padding:0;margin:0;display:inline-flex;flex-direction:row-reverse;gap:4px}
+.feedback-band{background:var(--cedar);color:#fff;border-bottom:0}
+.feedback-band .wrap{max-width:860px}
+.feedback-band h2,.feedback-band p,.feedback-band label{color:#fff}
+.feedback-band input,.feedback-band select,.feedback-band textarea{background:#FBF3E4;border-color:#FBF3E4;color:var(--ink)}
+
+.stars{border:0;padding:0;margin:0;display:inline-flex;flex-direction:row-reverse;gap:6px}
 .stars input{display:none}
-.stars label{font-size:32px;color:#D6C7AA;cursor:pointer;margin:0;line-height:1}
+.stars label{font-size:38px;color:rgba(255,255,255,.45);cursor:pointer;margin:0;line-height:1}
 .stars input:checked ~ label,.stars label:hover,.stars label:hover ~ label{color:var(--gold)}
 
 .rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
@@ -130,11 +129,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--slate);border-co
 .rc blockquote{margin:0 0 12px;font-style:italic}
 .rc figcaption{font-weight:600;font-size:14px;color:var(--muted)}
 
-footer{position:relative;z-index:2;padding:28px 0;text-align:center;color:#fff;font-size:14px}
+footer{background:var(--ink);color:#fff;padding:28px 0;text-align:center;font-size:15px}
 footer a{color:#fff;font-weight:600;text-decoration:none}
 
 .bar{position:fixed;inset:auto 0 0;z-index:10;display:none;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(251,243,228,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
-.bar .btn{flex:1;padding:11px 10px;font-size:15px}
+.bar .btn{flex:1;padding:12px 10px;font-size:16px}
 @media(max-width:720px){.bar{display:flex}}
 @media(min-width:721px){body{padding-bottom:0}}
 
@@ -144,12 +143,6 @@ dialog img{max-width:92vw;max-height:88vh;border-radius:12px;display:block}
 </style>
 </head>
 <body>
-
-<div class="bgshow" aria-hidden="true">
-  <figure class="sl on"><img src="img/IMG_7238.jpeg" alt=""><figcaption>Exterior repaint · IMG_7238</figcaption></figure>
-  <figure class="sl"><img src="img/IMG_7285.jpeg" alt=""><figcaption>Residential exterior · IMG_7285</figcaption></figure>
-  <figure class="sl"><img src="img/IMG_5269.jpeg" alt=""><figcaption>Siding &amp; trim finish · IMG_5269</figcaption></figure>
-</div>
 
 <header>
   <div class="wrap">
@@ -171,6 +164,11 @@ dialog img{max-width:92vw;max-height:88vh;border-radius:12px;display:block}
 
 <main>
   <div class="hero">
+    <div class="bgshow" aria-hidden="true">
+      <figure class="sl on"><img src="img/IMG_7238.jpeg" alt=""><figcaption>Blue exterior, white trim</figcaption></figure>
+      <figure class="sl"><img src="img/IMG_7285.jpeg" alt=""><figcaption>Residential exterior repaint</figcaption></figure>
+      <figure class="sl"><img src="img/IMG_5269.jpeg" alt=""><figcaption>Siding &amp; trim finish</figcaption></figure>
+    </div>
     <div class="wrap">
       <h1><span class="en">Exteriors that look new and hold up to Pacific Northwest rain.</span><span class="es">Exteriores que se ven nuevos y aguantan la lluvia del Noroeste del Pacífico.</span></h1>
       <p><span class="en">Commercial and residential painting across the Pacific Northwest. Careful prep, clean lines, and a straight estimate.</span><span class="es">Pintura comercial y residencial en el Noroeste del Pacífico. Preparación cuidadosa, líneas limpias y un estimado claro.</span></p>
@@ -208,20 +206,29 @@ dialog img{max-width:92vw;max-height:88vh;border-radius:12px;display:block}
   </section>
 
   <section class="work" id="work">
-    <div class="wrap">
-      <h2><span class="en">Recent projects</span><span class="es">Proyectos recientes</span></h2>
-      <p id="cap" class="cap" aria-live="polite"></p>
-      <div class="grid">
-        <button type="button"><img src="img/IMG_7238.jpeg" alt="Project IMG_7238" loading="lazy"></button>
-        <button type="button"><img src="img/IDG_20260610_150515_696.jpeg" alt="Project IDG_20260610_150515_696" loading="lazy"></button>
-        <button type="button"><img src="img/IMG_5269.jpeg" alt="Project IMG_5269" loading="lazy"></button>
-        <button type="button"><img src="img/IMG_5272.jpeg" alt="Project IMG_5272" loading="lazy"></button>
-        <button type="button"><img src="img/IMG_5677.jpeg" alt="Project IMG_5677" loading="lazy"></button>
-        <button type="button"><img src="img/IMG_6281.jpeg" alt="Project IMG_6281" loading="lazy"></button>
-        <button type="button"><img src="img/IMG_7184.jpeg" alt="Project IMG_7184" loading="lazy"></button>
-        <button type="button"><img src="img/IMG_7195.jpeg" alt="Project IMG_7195" loading="lazy"></button>
-        <button type="button"><img src="img/IMG_7277.jpeg" alt="Project IMG_7277" loading="lazy"></button>
-        <button type="button"><img src="img/IMG_7285.jpeg" alt="Project IMG_7285" loading="lazy"></button>
+    <div class="showcase">
+      <img class="main-photo" id="showcaseImg" src="img/IMG_6281.jpeg" alt="Recent painting project">
+      <div class="wrap">
+        <div class="pill-bar">
+          <strong><span class="en">Recent projects</span><span class="es">Proyectos recientes</span></strong>
+          <p id="cap" class="cap" aria-live="polite">Blue exterior, white trim</p>
+        </div>
+      </div>
+    </div>
+    <div class="thumbs">
+      <div class="wrap">
+        <div class="grid">
+          <button type="button" data-cap="Blue exterior, white trim"><img src="img/IMG_6281.jpeg" alt="Project IMG_6281" loading="lazy"></button>
+          <button type="button" data-cap="Exterior repaint · IMG_7238"><img src="img/IMG_7238.jpeg" alt="Project IMG_7238" loading="lazy"></button>
+          <button type="button" data-cap="Project IDG_20260610_150515_696"><img src="img/IDG_20260610_150515_696.jpeg" alt="Project IDG_20260610_150515_696" loading="lazy"></button>
+          <button type="button" data-cap="Siding &amp; trim · IMG_5269"><img src="img/IMG_5269.jpeg" alt="Project IMG_5269" loading="lazy"></button>
+          <button type="button" data-cap="Garage &amp; siding · IMG_5272"><img src="img/IMG_5272.jpeg" alt="Project IMG_5272" loading="lazy"></button>
+          <button type="button" data-cap="Exterior finish · IMG_5677"><img src="img/IMG_5677.jpeg" alt="Project IMG_5677" loading="lazy"></button>
+          <button type="button" data-cap="Wood &amp; soffit detail · IMG_7184"><img src="img/IMG_7184.jpeg" alt="Project IMG_7184" loading="lazy"></button>
+          <button type="button" data-cap="Ceiling &amp; trim · IMG_7195"><img src="img/IMG_7195.jpeg" alt="Project IMG_7195" loading="lazy"></button>
+          <button type="button" data-cap="Siding repaint · IMG_7277"><img src="img/IMG_7277.jpeg" alt="Project IMG_7277" loading="lazy"></button>
+          <button type="button" data-cap="Residential exterior · IMG_7285"><img src="img/IMG_7285.jpeg" alt="Project IMG_7285" loading="lazy"></button>
+        </div>
       </div>
     </div>
   </section>
@@ -230,7 +237,7 @@ dialog img{max-width:92vw;max-height:88vh;border-radius:12px;display:block}
     <div class="wrap">
       <h2><span class="en">Refer a friend. You both save $100.</span><span class="es">Recomienda a un amigo. Los dos ahorran $100.</span></h2>
       <p><span class="en">Your friend gets $100 off their job, and you get $100 off your next job with us. They just need to mention your name when they ask for an estimate.</span><span class="es">Tu amigo recibe $100 de descuento en su trabajo, y tú recibes $100 de descuento en tu próximo trabajo con nosotros. Solo tiene que mencionar tu nombre al pedir su estimado.</span></p>
-      <p><a class="btn" href="#contact"><span class="en">Ask for an estimate</span><span class="es">Pide un estimado</span></a></p>
+      <p><a class="btn gold" href="#contact"><span class="en">Ask for an estimate</span><span class="es">Pide un estimado</span></a></p>
     </div>
   </section>
 
@@ -272,7 +279,7 @@ dialog img{max-width:92vw;max-height:88vh;border-radius:12px;display:block}
   </section>
 
   <section class="faq" id="faq">
-    <div class="wrap" style="max-width:760px">
+    <div class="wrap">
       <h2><span class="en">Common questions</span><span class="es">Preguntas frecuentes</span></h2>
       <details><summary><span class="en">Are estimates really free?</span><span class="es">¿Los estimados son gratis?</span></summary><p><span class="en">Yes. Send your address and photos, or ask for a visit.</span><span class="es">Sí. Envía tu dirección y fotos, o pide una visita.</span></p></details>
       <details><summary><span class="en">Do you paint homes and businesses?</span><span class="es">¿Pintan casas y negocios?</span></summary><p><span class="en">Both. We do commercial and residential work, inside and out.</span><span class="es">Ambos. Hacemos trabajo comercial y residencial, por dentro y por fuera.</span></p></details>
@@ -281,14 +288,14 @@ dialog img{max-width:92vw;max-height:88vh;border-radius:12px;display:block}
     </div>
   </section>
 
-  <section class="work" id="feedback">
-    <div class="wrap" style="max-width:760px">
+  <section class="feedback-band" id="feedback">
+    <div class="wrap">
       <h2><span class="en">Complaints, suggestions and ratings</span><span class="es">Quejas, sugerencias y calificación</span></h2>
       <p><span class="en">Tell us how we did. Your message goes straight to the owner, and we answer every one.</span><span class="es">Cuéntanos cómo lo hicimos. Tu mensaje llega directo al dueño y respondemos todos.</span></p>
       <form id="ff">
         <div class="f"><label for="ft"><span class="en">This is a</span><span class="es">Esto es una</span></label><select id="ft"><option>Rating / Calificación</option><option>Suggestion / Sugerencia</option><option>Complaint / Queja</option></select></div>
         <div class="f">
-          <span style="display:block;font-weight:600;font-size:15px;margin-bottom:4px" id="rl"><span class="en">Your rating</span><span class="es">Tu calificación</span></span>
+          <span style="display:block;font-weight:600;font-size:16px;margin-bottom:4px;color:#fff" id="rl"><span class="en">Your rating</span><span class="es">Tu calificación</span></span>
           <fieldset class="stars" role="radiogroup" aria-labelledby="rl">
             <input type="radio" name="r" id="r5" value="5"><label for="r5" title="5">★</label>
             <input type="radio" name="r" id="r4" value="4"><label for="r4" title="4">★</label>
@@ -300,7 +307,7 @@ dialog img{max-width:92vw;max-height:88vh;border-radius:12px;display:block}
         <div class="h"><label for="fn"><span class="en">Name (optional)</span><span class="es">Nombre (opcional)</span></label><input id="fn" autocomplete="name"></div>
         <div class="h"><label for="fp"><span class="en">Phone (optional)</span><span class="es">Teléfono (opcional)</span></label><input id="fp" type="tel" autocomplete="tel"></div>
         <div class="f"><label for="fm"><span class="en">Your message</span><span class="es">Tu mensaje</span></label><textarea id="fm" rows="5" required></textarea></div>
-        <div class="btns"><button class="btn" type="submit" style="border:0;font:inherit;font-weight:600;cursor:pointer"><span class="en">Send</span><span class="es">Enviar</span></button></div>
+        <div class="btns"><button class="btn gold" type="submit" style="border:0;font:inherit;font-weight:700;cursor:pointer"><span class="en">Send</span><span class="es">Enviar</span></button></div>
         <p id="st2" role="status"></p>
       </form>
     </div>
@@ -323,8 +330,15 @@ dialog img{max-width:92vw;max-height:88vh;border-radius:12px;display:block}
 var h=document.documentElement,b=document.getElementById('lang');
 try{var s=localStorage.getItem('l');if(s)h.lang=s}catch(e){}
 b.onclick=function(){h.lang=h.lang=='en'?'es':'en';try{localStorage.setItem('l',h.lang)}catch(e){}};
-var d=document.getElementById('dlg'),g=document.getElementById('big');
-document.querySelectorAll('.grid img').forEach(function(i){i.parentNode.onclick=function(){g.src=i.src;g.alt=i.alt;d.showModal()}});
+var d=document.getElementById('dlg'),g=document.getElementById('big'),showImg=document.getElementById('showcaseImg'),cap=document.getElementById('cap');
+document.querySelectorAll('.grid button').forEach(function(btn){
+  var img=btn.querySelector('img');
+  btn.onclick=function(){
+    if(showImg)showImg.src=img.src;
+    if(cap&&btn.dataset.cap)cap.textContent=btn.dataset.cap;
+    g.src=img.src;g.alt=img.alt;d.showModal();
+  };
+});
 var REVIEWS=[];
 (function(){var l=document.getElementById('rvl');if(!REVIEWS.length)return;REVIEWS.forEach(function(r){var c=document.createElement('figure');c.className='rc';var s=document.createElement('div');s.className='st';s.textContent='★★★★★'.slice(0,r.s||5);var q=document.createElement('blockquote');q.textContent=r.t;var p=document.createElement('figcaption');p.textContent=r.n+(r.c?', '+r.c:'');c.append(s,q,p);l.appendChild(c)});document.getElementById('reviews').hidden=false})();
 d.onclick=function(){d.close()};
@@ -332,13 +346,12 @@ var KEY='ef82cf9b-9363-4bee-92ad-c5a9c2c39bb';
 function wire(fid,sid,subject){var f=document.getElementById(fid),s=document.getElementById(sid),b=f.querySelector('button[type=submit]');
 f.onsubmit=function(ev){ev.preventDefault();var en=h.lang=='en',o={access_key:KEY,subject:subject,from_name:'RA SOLO PAINTING website'};
 f.querySelectorAll('input,select,textarea').forEach(function(el){if(el.type=='radio'){if(el.checked)o.Rating=el.value+'/5';return}var l=f.querySelector('label[for="'+el.id+'"] .en');o[l?l.textContent:el.id]=el.value});
-if(KEY.indexOf('PEGA')==0){s.textContent=en?'Form not connected yet.':'El formulario aún no está conectado.';return}
+if(!KEY||KEY.indexOf('PEGA')==0){s.textContent=en?'Form not connected yet.':'El formulario aún no está conectado.';return}
 b.disabled=true;s.textContent=en?'Sending...':'Enviando...';
 fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;f.reset();s.textContent=en?'Thank you! We received your message.':'¡Gracias! Recibimos tu mensaje.'}).catch(function(){s.textContent=en?'Could not send. Please call (360) 763-3948.':'No se pudo enviar. Llámanos al (360) 763-3948.'}).then(function(){b.disabled=false})}}
 wire('qf','st','New estimate request');wire('ff','st2','New feedback');
-
-(function(){var sl=document.querySelectorAll('.bgshow .sl'),cap=document.getElementById('cap'),n=0;if(!sl.length)return;
-function show(i){sl.forEach(function(e,k){e.classList.toggle('on',k==i)});var c=sl[i].querySelector('figcaption');if(c&&cap)cap.innerHTML=c.innerHTML}
+(function(){var sl=document.querySelectorAll('.bgshow .sl'),n=0;if(!sl.length)return;
+function show(i){sl.forEach(function(e,k){e.classList.toggle('on',k==i)})}
 show(0);setInterval(function(){n=(n+1)%sl.length;show(n)},5000)})();
 </script>
 </body>
