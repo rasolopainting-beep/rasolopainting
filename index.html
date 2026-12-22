@@ -28,7 +28,7 @@
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;padding-bottom:68px}
+body{margin:0;background:#1B2733;color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;padding-bottom:68px}
 h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
 html[lang=en] .es,html[lang=es] .en{display:none}
 a{color:inherit}
@@ -41,13 +41,16 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;paddi
 .mark{width:34px;height:26px;flex-shrink:0}
 .lang{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:6px 14px;font:600 14px inherit;cursor:pointer;backdrop-filter:blur(6px)}
 
-.hero{position:relative;min-height:88vh;min-height:88svh;display:flex;align-items:flex-end;color:#fff;background:#1B2733;overflow:hidden}
-.bgshow{position:absolute;inset:0;z-index:0}
+.bgshow{position:fixed;inset:0;z-index:0}
 .bgshow figure{margin:0;position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
 .bgshow figure.on{opacity:1}
 .bgshow img{width:100%;height:100%;object-fit:cover;display:block}
 .bgshow figcaption{display:none}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(27,39,51,.88) 0%,rgba(27,39,51,.45) 55%,rgba(27,39,51,.35) 100%);z-index:1}
+.bgshow::after{content:"";position:absolute;inset:0;background:rgba(27,39,51,.55);z-index:1}
+
+main{position:relative;z-index:2}
+
+.hero{position:relative;min-height:88vh;min-height:88svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
 .hero .wrap{position:relative;z-index:2;padding-bottom:64px;padding-top:120px}
 .hero h1{font-size:clamp(34px,5.2vw,62px);max-width:16ch;margin-bottom:16px}
 .hero p{max-width:52ch;margin:0 0 14px;font-size:18px;opacity:.95}
@@ -58,28 +61,39 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;paddi
 .btn:hover{opacity:.92;transform:translateY(-1px)}
 .btn.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.55);color:#fff;backdrop-filter:blur(4px)}
 
-section{padding:72px 0;border-bottom:1px solid var(--line)}
+section{
+  max-width:960px;
+  width:calc(100% - 32px);
+  margin:36px auto;
+  padding:52px 28px;
+  background:rgba(251,243,228,.94);
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:0 16px 40px rgba(0,0,0,.22);
+  backdrop-filter:blur(6px);
+}
+section .wrap{padding:0}
 section h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:24px}
 
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .svc>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
 .svc h3{font-size:21px;margin-bottom:8px;color:var(--ink)}
 .svc p{margin:0;color:var(--muted);font-size:16px}
 
-.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:st}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;counter-reset:st}
 .steps li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;position:relative}
 .steps li::before{counter-increment:st;content:"0" counter(st);font:800 14px "Bricolage Grotesque",sans-serif;color:var(--cedar);display:block;margin-bottom:8px}
 .steps b{display:block;font-size:19px;margin-bottom:6px}
 .steps span{color:var(--muted);font-size:15.5px}
 
-.work{background:#F5E9D3}
+.work{background:rgba(245,233,211,.94)}
 .cap{color:var(--muted);font-weight:500;min-height:1.6em;margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .grid button{padding:0;border:0;background:none;border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;display:block}
 .grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
 .grid button:hover img{transform:scale(1.04)}
 
-.ref{background:var(--ink);color:#fff;border-bottom:0}
+.ref{background:rgba(31,42,68,.94);color:#fff;border-color:rgba(255,255,255,.15)}
 .ref h2{color:#fff}
 .ref p{max-width:56ch;opacity:.92}
 
@@ -116,8 +130,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--slate);border-co
 .rc blockquote{margin:0 0 12px;font-style:italic}
 .rc figcaption{font-weight:600;font-size:14px;color:var(--muted)}
 
-footer{padding:28px 0;text-align:center;color:var(--muted);font-size:14px}
-footer a{color:var(--ink);font-weight:600;text-decoration:none}
+footer{position:relative;z-index:2;padding:28px 0;text-align:center;color:#fff;font-size:14px}
+footer a{color:#fff;font-weight:600;text-decoration:none}
 
 .bar{position:fixed;inset:auto 0 0;z-index:10;display:none;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(251,243,228,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
 .bar .btn{flex:1;padding:11px 10px;font-size:15px}
@@ -130,6 +144,12 @@ dialog img{max-width:92vw;max-height:88vh;border-radius:12px;display:block}
 </style>
 </head>
 <body>
+
+<div class="bgshow" aria-hidden="true">
+  <figure class="sl on"><img src="img/IMG_7238.jpeg" alt=""><figcaption>Exterior repaint · IMG_7238</figcaption></figure>
+  <figure class="sl"><img src="img/IMG_7285.jpeg" alt=""><figcaption>Residential exterior · IMG_7285</figcaption></figure>
+  <figure class="sl"><img src="img/IMG_5269.jpeg" alt=""><figcaption>Siding &amp; trim finish · IMG_5269</figcaption></figure>
+</div>
 
 <header>
   <div class="wrap">
@@ -151,11 +171,6 @@ dialog img{max-width:92vw;max-height:88vh;border-radius:12px;display:block}
 
 <main>
   <div class="hero">
-    <div class="bgshow" aria-hidden="true">
-      <figure class="sl on"><img src="img/IMG_7238.jpeg" alt=""><figcaption>Exterior repaint · IMG_7238</figcaption></figure>
-      <figure class="sl"><img src="img/IMG_7285.jpeg" alt=""><figcaption>Residential exterior · IMG_7285</figcaption></figure>
-      <figure class="sl"><img src="img/IMG_5269.jpeg" alt=""><figcaption>Siding &amp; trim finish · IMG_5269</figcaption></figure>
-    </div>
     <div class="wrap">
       <h1><span class="en">Exteriors that look new and hold up to Pacific Northwest rain.</span><span class="es">Exteriores que se ven nuevos y aguantan la lluvia del Noroeste del Pacífico.</span></h1>
       <p><span class="en">Commercial and residential painting across the Pacific Northwest. Careful prep, clean lines, and a straight estimate.</span><span class="es">Pintura comercial y residencial en el Noroeste del Pacífico. Preparación cuidadosa, líneas limpias y un estimado claro.</span></p>
@@ -313,7 +328,7 @@ document.querySelectorAll('.grid img').forEach(function(i){i.parentNode.onclick=
 var REVIEWS=[];
 (function(){var l=document.getElementById('rvl');if(!REVIEWS.length)return;REVIEWS.forEach(function(r){var c=document.createElement('figure');c.className='rc';var s=document.createElement('div');s.className='st';s.textContent='★★★★★'.slice(0,r.s||5);var q=document.createElement('blockquote');q.textContent=r.t;var p=document.createElement('figcaption');p.textContent=r.n+(r.c?', '+r.c:'');c.append(s,q,p);l.appendChild(c)});document.getElementById('reviews').hidden=false})();
 d.onclick=function(){d.close()};
-var KEY='ef82cf9b-9363-4bee-92ad-c5a9c2c39bb2';
+var KEY='ef82cf9b-9363-4bee-92ad-c5a9c2c39bb';
 function wire(fid,sid,subject){var f=document.getElementById(fid),s=document.getElementById(sid),b=f.querySelector('button[type=submit]');
 f.onsubmit=function(ev){ev.preventDefault();var en=h.lang=='en',o={access_key:KEY,subject:subject,from_name:'RA SOLO PAINTING website'};
 f.querySelectorAll('input,select,textarea').forEach(function(el){if(el.type=='radio'){if(el.checked)o.Rating=el.value+'/5';return}var l=f.querySelector('label[for="'+el.id+'"] .en');o[l?l.textContent:el.id]=el.value});
