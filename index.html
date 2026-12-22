@@ -356,7 +356,7 @@ document.querySelectorAll('.grid button').forEach(function(btn){
 var REVIEWS=[];
 (function(){var l=document.getElementById('rvl');if(!REVIEWS.length)return;REVIEWS.forEach(function(r){var c=document.createElement('figure');c.className='rc';var s=document.createElement('div');s.className='st';s.textContent='★★★★★'.slice(0,r.s||5);var q=document.createElement('blockquote');q.textContent=r.t;var p=document.createElement('figcaption');p.textContent=r.n+(r.c?', '+r.c:'');c.append(s,q,p);l.appendChild(c)});document.getElementById('reviews').hidden=false})();
 d.onclick=function(){d.close()};
-var KEY='ef82cf9b-9363-4bee-92ad-c5a9c2c39bb';
+var KEY='5aa2a19f-9b4e-409f-b917-4c3adec7329c';
 function wire(fid,sid,subject){var f=document.getElementById(fid),s=document.getElementById(sid),b=f.querySelector('button[type=submit]');
 f.onsubmit=function(ev){ev.preventDefault();var en=h.lang=='en',o={access_key:KEY,subject:subject,from_name:'RA SOLO PAINTING website'};
 f.querySelectorAll('input,select,textarea').forEach(function(el){if(el.type=='radio'){if(el.checked)o.Rating=el.value+'/5';return}var l=f.querySelector('label[for="'+el.id+'"] .en');o[l?l.textContent:el.id]=el.value});
