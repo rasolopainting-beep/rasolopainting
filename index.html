@@ -1,238 +1,330 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RA SOLO PAINTING LLC</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RA SOLO PAINTING LLC | Licensed &amp; Bonded | Pacific Northwest</title>
+<meta name="description" content="RA SOLO PAINTING LLC: licensed and bonded commercial and residential painting, interior and exterior repaint, millwork and pressure washing in the Pacific Northwest. Free estimates.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#FBF3E4;
+  --surface:#FFFFFF;
+  --ink:#1F2A44;
+  --muted:#56607A;
+  --slate:#4A78C8;
+  --cedar:#D9633F;
+  --line:#EBD9B8;
+  --onslate:#fff;
+  --teal:#2E9C91;
+  --gold:#E8B53A;
+  --green:#3F8A52;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;padding-bottom:68px}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+html[lang=en] .es,html[lang=es] .en{display:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cedar);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+header{position:absolute;inset:0 0 auto;z-index:3;padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;color:#fff}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px "Bricolage Grotesque",sans-serif;letter-spacing:.01em;text-decoration:none}
+.mark{width:34px;height:26px;flex-shrink:0}
+.lang{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:6px 14px;font:600 14px inherit;cursor:pointer;backdrop-filter:blur(6px)}
+
+.hero{position:relative;min-height:88vh;min-height:88svh;display:flex;align-items:flex-end;color:#fff;background:#1B2733;overflow:hidden}
+.bgshow{position:absolute;inset:0;z-index:0}
+.bgshow figure{margin:0;position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.bgshow figure.on{opacity:1}
+.bgshow img{width:100%;height:100%;object-fit:cover;display:block}
+.bgshow figcaption{display:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(27,39,51,.88) 0%,rgba(27,39,51,.45) 55%,rgba(27,39,51,.35) 100%);z-index:1}
+.hero .wrap{position:relative;z-index:2;padding-bottom:64px;padding-top:120px}
+.hero h1{font-size:clamp(34px,5.2vw,62px);max-width:16ch;margin-bottom:16px}
+.hero p{max-width:52ch;margin:0 0 14px;font-size:18px;opacity:.95}
+.badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:99px;font-size:14px;font-weight:600;margin-bottom:24px;backdrop-filter:blur(4px)}
+
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:10px;background:var(--cedar);color:#fff;text-decoration:none;font-weight:600;transition:transform .15s ease,opacity .15s ease}
+.btn:hover{opacity:.92;transform:translateY(-1px)}
+.btn.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.55);color:#fff;backdrop-filter:blur(4px)}
+
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:24px}
+
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.svc>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.svc h3{font-size:21px;margin-bottom:8px;color:var(--ink)}
+.svc p{margin:0;color:var(--muted);font-size:16px}
+
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:st}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;position:relative}
+.steps li::before{counter-increment:st;content:"0" counter(st);font:800 14px "Bricolage Grotesque",sans-serif;color:var(--cedar);display:block;margin-bottom:8px}
+.steps b{display:block;font-size:19px;margin-bottom:6px}
+.steps span{color:var(--muted);font-size:15.5px}
+
+.work{background:#F5E9D3}
+.cap{color:var(--muted);font-weight:500;min-height:1.6em;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.grid button{padding:0;border:0;background:none;border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;display:block}
+.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+.grid button:hover img{transform:scale(1.04)}
+
+.ref{background:var(--ink);color:#fff;border-bottom:0}
+.ref h2{color:#fff}
+.ref p{max-width:56ch;opacity:.92}
+
+.area{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:start}
+@media(max-width:820px){.area{grid-template-columns:1fr}}
+.note{color:var(--muted);font-size:15px;margin-top:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card h3{font-size:22px;margin-bottom:14px}
+.card p{margin:10px 0;font-size:16px}
+.card a{color:var(--slate);font-weight:600;text-decoration:none}
+.card a:hover{text-decoration:underline}
+
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+form .h{grid-column:span 1}
+form .f,form .btns,form #st,form #st2{grid-column:1/-1}
+@media(max-width:600px){form{grid-template-columns:1fr}form .h{grid-column:1/-1}}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--slate);border-color:transparent}
+
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{margin:10px 0 0;color:var(--muted)}
+
+.stars{border:0;padding:0;margin:0;display:inline-flex;flex-direction:row-reverse;gap:4px}
+.stars input{display:none}
+.stars label{font-size:32px;color:#D6C7AA;cursor:pointer;margin:0;line-height:1}
+.stars input:checked ~ label,.stars label:hover,.stars label:hover ~ label{color:var(--gold)}
+
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.rc{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.rc .st{color:var(--gold);font-size:18px;margin-bottom:8px}
+.rc blockquote{margin:0 0 12px;font-style:italic}
+.rc figcaption{font-weight:600;font-size:14px;color:var(--muted)}
+
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--ink);font-weight:600;text-decoration:none}
+
+.bar{position:fixed;inset:auto 0 0;z-index:10;display:none;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(251,243,228,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.bar .btn{flex:1;padding:11px 10px;font-size:15px}
+@media(max-width:720px){.bar{display:flex}}
+@media(min-width:721px){body{padding-bottom:0}}
+
+dialog{border:0;border-radius:14px;padding:0;background:transparent;max-width:92vw;max-height:92vh}
+dialog::backdrop{background:rgba(15,23,42,.82)}
+dialog img{max-width:92vw;max-height:88vh;border-radius:12px;display:block}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>RA SOLO PAINTING</span>
-      </a>
-      <button id="lang" class="lang-btn" type="button">ES / EN</button>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg class="mark" viewBox="0 10 60 44" role="img" aria-label="RA SOLO PAINTING logo">
+        <g transform="translate(0 2)">
+          <rect x="25.5" y="12" width="9" height="38" rx="2.5" fill="#3A5F66" transform="rotate(-42 30 50)"/>
+          <rect x="25.5" y="16" width="9" height="34" rx="2.5" fill="#B58A3E" transform="rotate(-20 30 50)"/>
+          <rect x="25.5" y="16" width="9" height="34" rx="2.5" fill="#9A4E30"/>
+          <rect x="25.5" y="16" width="9" height="34" rx="2.5" fill="#38456B" transform="rotate(20 30 50)"/>
+          <rect x="25.5" y="10" width="9" height="40" rx="2.5" fill="#5F7050" transform="rotate(42 30 50)"/>
+        </g>
+      </svg>
+      RA SOLO PAINTING
+    </a>
+    <button class="lang" id="lang" aria-label="Language">ES / EN</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="bgshow" aria-hidden="true">
+      <figure class="sl on"><img src="img/IMG_7238.jpg" alt=""><figcaption>Exterior repaint · IMG_7238</figcaption></figure>
+      <figure class="sl"><img src="img/IMG_7285.jpg" alt=""><figcaption>Residential exterior · IMG_7285</figcaption></figure>
+      <figure class="sl"><img src="img/IMG_5269.jpg" alt=""><figcaption>Siding &amp; trim finish · IMG_5269</figcaption></figure>
     </div>
-  </header>
-
-  <main id="top">
-    <section class="photo-band hero" style="background-image: url('assets/hero-house.jpg');">
-      <div class="wrap hero-content">
-        <h1 data-i18n="heroTitle">Exteriors that look new and hold up to Pacific Northwest rain.</h1>
-        <p class="hero-sub" data-i18n="heroSub">Commercial and residential painting across the Pacific Northwest. Careful prep, clean lines, and a straight estimate.</p>
-        <div class="pill" data-i18n="pill">Licensed &amp; Bonded LLC, free estimates</div>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#estimate" data-i18n="ctaEstimate">Get a free estimate</a>
-          <a class="btn btn-ghost" href="#how-band" data-i18n="ctaWork">See our work</a>
-        </div>
+    <div class="wrap">
+      <h1><span class="en">Exteriors that look new and hold up to Pacific Northwest rain.</span><span class="es">Exteriores que se ven nuevos y aguantan la lluvia del Noroeste del Pacífico.</span></h1>
+      <p><span class="en">Commercial and residential painting across the Pacific Northwest. Careful prep, clean lines, and a straight estimate.</span><span class="es">Pintura comercial y residencial en el Noroeste del Pacífico. Preparación cuidadosa, líneas limpias y un estimado claro.</span></p>
+      <p class="badge"><span class="en">Licensed &amp; Bonded LLC, free estimates</span><span class="es">LLC con licencia y fianza, estimados gratis</span></p>
+      <div class="btns">
+        <a class="btn" href="#contact"><span class="en">Get a free estimate</span><span class="es">Pide un estimado gratis</span></a>
+        <a class="btn ghost" href="#work"><span class="en">See our work</span><span class="es">Ver trabajos</span></a>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <section class="photo-band" style="background-image: url('assets/services-bg.jpg');">
-      <div class="wrap cream-panel">
-        <h2 class="section-title" data-i18n="servicesTitle">Our services</h2>
-        <div class="services-grid">
-          <article class="service-card">
-            <h3>Exterior repaints</h3>
-            <p>Siding, trim, garage doors and entry doors, scraped, caulked, primed and finished.</p>
-          </article>
-          <article class="service-card service-card--orange">
-            <h3>Pressure washing</h3>
-            <p>Siding, decks, driveways and walkways cleaned before painting or on their own.</p>
-          </article>
-          <article class="service-card service-card--teal">
-            <h3>Interior painting</h3>
-            <p>Walls, ceilings, trim and doors with clean edges and protected floors.</p>
-          </article>
-          <article class="service-card service-card--gold">
-            <h3>Millwork</h3>
-            <p>Trim, casings, doors and shutters finished smooth and sharp.</p>
-          </article>
-          <article class="service-card service-card--green">
-            <h3>Commercial and residential</h3>
-            <p>Homes, offices and other commercial properties, with free estimates.</p>
-          </article>
-        </div>
+  <section>
+    <div class="wrap">
+      <h2><span class="en">Our services</span><span class="es">Nuestros servicios</span></h2>
+      <div class="svc">
+        <div><h3><span class="en">Exterior repaints</span><span class="es">Pintura exterior</span></h3><p><span class="en">Siding, trim, garage doors and entry doors, scraped, caulked, primed and finished.</span><span class="es">Revestimiento, molduras, puertas de garaje y de entrada: raspado, sellado, imprimación y acabado.</span></p></div>
+        <div><h3><span class="en">Pressure washing</span><span class="es">Lavado a presión</span></h3><p><span class="en">Siding, decks, driveways and walkways cleaned before painting or on their own.</span><span class="es">Revestimiento, terrazas, entradas y caminos limpios, antes de pintar o por separado.</span></p></div>
+        <div><h3><span class="en">Interior painting</span><span class="es">Pintura interior</span></h3><p><span class="en">Walls, ceilings, trim and doors with clean edges and protected floors.</span><span class="es">Paredes, techos, molduras y puertas con bordes limpios y pisos protegidos.</span></p></div>
+        <div><h3><span class="en">Millwork</span><span class="es">Carpintería y molduras</span></h3><p><span class="en">Trim, casings, doors and shutters finished smooth and sharp.</span><span class="es">Molduras, marcos, puertas y contraventanas con acabado liso y preciso.</span></p></div>
+        <div><h3><span class="en">Commercial and residential</span><span class="es">Comercial y residencial</span></h3><p><span class="en">Homes, offices and other commercial properties, with free estimates.</span><span class="es">Casas, oficinas y otros locales comerciales, con estimados gratis.</span></p></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="how-band" class="photo-band" style="background-image: url('assets/project-patio.jpg');">
-      <div class="wrap">
-        <div class="cream-panel">
-          <h2 class="section-title" data-i18n="howTitle">How it works</h2>
-          <div class="steps-grid">
-            <div class="step">
-              <span class="step-badge">1</span>
-              <h3>Ask for an estimate</h3>
-              <p>Send your address and a few photos.</p>
-            </div>
-            <div class="step">
-              <span class="step-badge">2</span>
-              <h3>We review the job</h3>
-              <p>You get a clear estimate, free.</p>
-            </div>
-            <div class="step">
-              <span class="step-badge">3</span>
-              <h3>We schedule and prep</h3>
-              <p>Surfaces get cleaned, repaired and primed first.</p>
-            </div>
-            <div class="step">
-              <span class="step-badge">4</span>
-              <h3>Final walkthrough</h3>
-              <p>We check the finish with you before we leave.</p>
-            </div>
-          </div>
-        </div>
+  <section>
+    <div class="wrap">
+      <h2><span class="en">How it works</span><span class="es">Cómo trabajamos</span></h2>
+      <ol class="steps">
+        <li><b><span class="en">Ask for an estimate</span><span class="es">Pide tu estimado</span></b><span><span class="en">Send your address and a few photos.</span><span class="es">Envía tu dirección y algunas fotos.</span></span></li>
+        <li><b><span class="en">We review the job</span><span class="es">Revisamos el trabajo</span></b><span><span class="en">You get a clear estimate, free.</span><span class="es">Recibes un estimado claro, gratis.</span></span></li>
+        <li><b><span class="en">We schedule and prep</span><span class="es">Agendamos y preparamos</span></b><span><span class="en">Surfaces get cleaned, repaired and primed first.</span><span class="es">Las superficies se limpian, reparan e imprimen primero.</span></span></li>
+        <li><b><span class="en">Final walkthrough</span><span class="es">Revisión final</span></b><span><span class="en">We check the finish with you before we leave.</span><span class="es">Revisamos el acabado contigo antes de irnos.</span></span></li>
+      </ol>
+    </div>
+  </section>
 
-        <div class="recent-bar">
-          <span class="recent-title" data-i18n="recentTitle">Recent projects</span>
-          <span id="recent-caption" class="recent-caption">Patio side, caulking and trim</span>
-          <div class="recent-controls">
-            <button id="prev-project" type="button" aria-label="Previous project">&lsaquo;</button>
-            <button id="next-project" type="button" aria-label="Next project">&rsaquo;</button>
-          </div>
-        </div>
+  <section class="work" id="work">
+    <div class="wrap">
+      <h2><span class="en">Recent projects</span><span class="es">Proyectos recientes</span></h2>
+      <p id="cap" class="cap" aria-live="polite"></p>
+      <div class="grid">
+        <button type="button"><img src="img/IMG_7238.jpg" alt="Project IMG_7238" loading="lazy"></button>
+        <button type="button"><img src="img/IDG_20260610_150515_696.jpg" alt="Project IDG_20260610_150515_696" loading="lazy"></button>
+        <button type="button"><img src="img/IMG_5269.jpg" alt="Project IMG_5269" loading="lazy"></button>
+        <button type="button"><img src="img/IMG_5272.jpg" alt="Project IMG_5272" loading="lazy"></button>
+        <button type="button"><img src="img/IMG_5677.jpg" alt="Project IMG_5677" loading="lazy"></button>
+        <button type="button"><img src="img/IMG_6281.jpg" alt="Project IMG_6281" loading="lazy"></button>
+        <button type="button"><img src="img/IMG_7184.jpg" alt="Project IMG_7184" loading="lazy"></button>
+        <button type="button"><img src="img/IMG_7195.jpg" alt="Project IMG_7195" loading="lazy"></button>
+        <button type="button"><img src="img/IMG_7277.jpg" alt="Project IMG_7277" loading="lazy"></button>
+        <button type="button"><img src="img/IMG_7285.jpg" alt="Project IMG_7285" loading="lazy"></button>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="referral-banner">
-      <div class="wrap">
-        <h2 data-i18n="refTitle">Refer a friend. You both save $100.</h2>
-        <p data-i18n="refBody">Your friend gets $100 off their job, and you get $100 off your next job with us. They just need to mention your name when they ask for an estimate.</p>
-        <a class="btn btn-gold" href="#estimate" data-i18n="refBtn">Ask for an estimate</a>
-      </div>
-    </section>
+  <section class="ref" id="referral">
+    <div class="wrap">
+      <h2><span class="en">Refer a friend. You both save $100.</span><span class="es">Recomienda a un amigo. Los dos ahorran $100.</span></h2>
+      <p><span class="en">Your friend gets $100 off their job, and you get $100 off your next job with us. They just need to mention your name when they ask for an estimate.</span><span class="es">Tu amigo recibe $100 de descuento en su trabajo, y tú recibes $100 de descuento en tu próximo trabajo con nosotros. Solo tiene que mencionar tu nombre al pedir su estimado.</span></p>
+      <p><a class="btn" href="#contact"><span class="en">Ask for an estimate</span><span class="es">Pide un estimado</span></a></p>
+    </div>
+  </section>
 
-    <section id="estimate" class="photo-band" style="background-image: url('assets/estimate-bg.jpg');">
-      <div class="wrap cream-panel estimate-grid">
-        <form id="estimate-form">
-          <h2 class="section-title" data-i18n="estTitle">Ask for an estimate</h2>
-          <p class="field" data-i18n="estBody">Send your address, the area to paint and a few photos. We reply with a clear estimate and set a time to visit.</p>
-          <p class="field" data-i18n="serving">Serving the Pacific Northwest.</p>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="name">Name</label>
-              <input id="name" name="name" type="text" required />
-            </div>
-            <div class="field">
-              <label for="phone">Phone</label>
-              <input id="phone" name="phone" type="tel" required />
-            </div>
+  <section id="contact">
+    <div class="wrap area">
+      <div>
+        <h2><span class="en">Ask for an estimate</span><span class="es">Pide un estimado</span></h2>
+        <p><span class="en">Send your address, the area to paint and a few photos. We reply with a clear estimate and set a time to visit.</span><span class="es">Envía tu dirección, el área a pintar y algunas fotos. Respondemos con un estimado claro y agendamos una visita.</span></p>
+        <p class="note"><span class="en">Serving the Pacific Northwest.</span><span class="es">Servimos el Noroeste del Pacífico.</span></p>
+        <form id="qf">
+          <div class="h"><label for="n"><span class="en">Name</span><span class="es">Nombre</span></label><input id="n" required autocomplete="name"></div>
+          <div class="h"><label for="p"><span class="en">Phone</span><span class="es">Teléfono</span></label><input id="p" type="tel" required autocomplete="tel"></div>
+          <div class="h"><label for="e">Email</label><input id="e" type="email" autocomplete="email"></div>
+          <div class="h"><label for="a"><span class="en">Address or city</span><span class="es">Dirección o ciudad</span></label><input id="a" required autocomplete="street-address"></div>
+          <div class="f"><label for="rb"><span class="en">Referred by a friend or past client? (optional)</span><span class="es">¿Te recomendó alguien? (opcional)</span></label><input id="rb"></div>
+          <div class="f"><label for="s"><span class="en">Service</span><span class="es">Servicio</span></label><select id="s"><option>Exterior painting / Pintura exterior</option><option>Interior painting / Pintura interior</option><option>Pressure washing / Lavado a presión</option><option>Millwork / Carpintería y molduras</option><option>Commercial project / Proyecto comercial</option><option>Other / Otro</option></select></div>
+          <div class="f"><label for="m"><span class="en">Tell us about the job</span><span class="es">Cuéntanos del trabajo</span></label><textarea id="m" rows="4"></textarea></div>
+          <div class="btns">
+            <button class="btn" type="submit" style="border:0;font:inherit;font-weight:600;cursor:pointer"><span class="en">Request my free estimate</span><span class="es">Pedir mi estimado gratis</span></button>
+            <a class="btn" style="background:var(--slate);color:var(--onslate)" href="https://wa.me/13607633948" target="_blank" rel="noopener">WhatsApp</a>
           </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" />
-            </div>
-            <div class="field">
-              <label for="address">Address or city</label>
-              <input id="address" name="address" type="text" required />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="referral">Referred by a friend or past client? (optional)</label>
-            <input id="referral" name="referral" type="text" />
-          </div>
-
-          <button class="btn btn-primary" type="submit" data-i18n="ctaEstimate">Get a free estimate</button>
-          <p class="form-status" aria-live="polite"></p>
-        </form>
-
-        <aside class="contact-box">
-          <h3>RA SOLO PAINTING LLC</h3>
-          <p>Phone / WhatsApp: <a href="tel:9297285532">(929) 728-5532</a></p>
-          <p>Facebook: <a href="#top">RA SOLO PAINTING</a></p>
-          <p>Instagram: <a href="#top">@rasolopaintinllc</a></p>
-        </aside>
-      </div>
-    </section>
-
-    <section class="photo-band" style="background-image: url('assets/faq-bg.jpg');">
-      <div class="wrap cream-panel">
-        <h2 class="section-title" data-i18n="faqTitle">Common questions</h2>
-        <div class="faq-list">
-          <details>
-            <summary>Are estimates really free?</summary>
-            <p>Yes. We review the scope and give you a clear written estimate with no obligation.</p>
-          </details>
-          <details>
-            <summary>Do you paint homes and businesses?</summary>
-            <p>Yes, both residential exteriors/interiors and commercial properties.</p>
-          </details>
-          <details>
-            <summary>What happens if it rains?</summary>
-            <p>We pause exterior coating until surfaces are dry and weather windows are safe for adhesion.</p>
-          </details>
-          <details>
-            <summary>How long does a job take?</summary>
-            <p>Most residential exteriors take a few days to a week depending on prep, repairs, and weather.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="photo-band" style="background-image: url('assets/complaints-bg.jpg');">
-      <div class="wrap feedback-panel">
-        <h2 class="section-title" style="color:#fff;" data-i18n="fbTitle">Complaints, suggestions and ratings</h2>
-        <p class="field" data-i18n="fbSub">Tell us how we did. Your message goes straight to the owner, and we answer every one.</p>
-
-        <form id="feedback-form">
-          <div class="field">
-            <label for="fb-type">This is a</label>
-            <select id="fb-type" name="type">
-              <option value="rating">Rating / Calificación</option>
-              <option value="suggestion">Suggestion / Sugerencia</option>
-              <option value="complaint">Complaint / Queja</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label>Your rating</label>
-            <div class="stars" role="group" aria-label="Rating">
-              <button type="button" class="star-btn" data-value="1">&#9733;</button>
-              <button type="button" class="star-btn" data-value="2">&#9733;</button>
-              <button type="button" class="star-btn" data-value="3">&#9733;</button>
-              <button type="button" class="star-btn" data-value="4">&#9733;</button>
-              <button type="button" class="star-btn" data-value="5">&#9733;</button>
-            </div>
-            <input id="rating-value" name="rating" type="hidden" value="5" />
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="fb-name">Name (optional)</label>
-              <input id="fb-name" name="name" type="text" />
-            </div>
-            <div class="field">
-              <label for="fb-phone">Phone (optional)</label>
-              <input id="fb-phone" name="phone" type="tel" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="fb-msg">Your message</label>
-            <textarea id="fb-msg" name="message" rows="5" required></textarea>
-          </div>
-
-          <button class="btn btn-gold" type="submit" data-i18n="sendBtn">Send</button>
-          <p class="form-status" aria-live="polite"></p>
+          <p id="st" role="status"></p>
         </form>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <span>&copy; <span id="y">2026</span> RA SOLO PAINTING LLC &middot; Pacific Northwest</span>
-      <span><a href="#top">Facebook</a> &middot; <a href="#top">Instagram</a></span>
+      <div class="card">
+        <h3>RA SOLO PAINTING LLC</h3>
+        <p><span class="en">Phone / WhatsApp:</span><span class="es">Teléfono / WhatsApp:</span> <a href="tel:+13607633948">(360) 763-3948</a></p>
+        <p>Facebook: <a href="https://www.facebook.com/share/1JNe5Q5MZ3/?mibextid=wwXIfr" target="_blank" rel="noopener">RA SOLO PAINTING</a></p>
+        <p>Instagram: <a href="https://www.instagram.com/rasolopainting?cnvx=MXhqejg4ZGF3aXpueg%3D%3D&utm_source=qr" target="_blank" rel="noopener">@rasolopainting</a></p>
+      </div>
     </div>
-  </footer>
+  </section>
 
-  <script src="script.js"></script>
+  <section id="reviews" hidden>
+    <div class="wrap">
+      <h2><span class="en">What our clients say</span><span class="es">Lo que dicen nuestros clientes</span></h2>
+      <div class="rv" id="rvl"></div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap" style="max-width:760px">
+      <h2><span class="en">Common questions</span><span class="es">Preguntas frecuentes</span></h2>
+      <details><summary><span class="en">Are estimates really free?</span><span class="es">¿Los estimados son gratis?</span></summary><p><span class="en">Yes. Send your address and photos, or ask for a visit.</span><span class="es">Sí. Envía tu dirección y fotos, o pide una visita.</span></p></details>
+      <details><summary><span class="en">Do you paint homes and businesses?</span><span class="es">¿Pintan casas y negocios?</span></summary><p><span class="en">Both. We do commercial and residential work, inside and out.</span><span class="es">Ambos. Hacemos trabajo comercial y residencial, por dentro y por fuera.</span></p></details>
+      <details><summary><span class="en">What happens if it rains?</span><span class="es">¿Qué pasa si llueve?</span></summary><p><span class="en">Exterior painting needs dry weather, so we plan around the forecast and tell you ahead of time if a date has to move.</span><span class="es">La pintura exterior necesita clima seco, así que planeamos según el pronóstico y te avisamos antes si hay que mover una fecha.</span></p></details>
+      <details><summary><span class="en">How long does a job take?</span><span class="es">¿Cuánto tarda un trabajo?</span></summary><p><span class="en">It depends on the size and the prep needed. Your estimate includes a timeline.</span><span class="es">Depende del tamaño y de la preparación necesaria. Tu estimado incluye un tiempo estimado.</span></p></details>
+    </div>
+  </section>
+
+  <section class="work" id="feedback">
+    <div class="wrap" style="max-width:760px">
+      <h2><span class="en">Complaints, suggestions and ratings</span><span class="es">Quejas, sugerencias y calificación</span></h2>
+      <p><span class="en">Tell us how we did. Your message goes straight to the owner, and we answer every one.</span><span class="es">Cuéntanos cómo lo hicimos. Tu mensaje llega directo al dueño y respondemos todos.</span></p>
+      <form id="ff">
+        <div class="f"><label for="ft"><span class="en">This is a</span><span class="es">Esto es una</span></label><select id="ft"><option>Rating / Calificación</option><option>Suggestion / Sugerencia</option><option>Complaint / Queja</option></select></div>
+        <div class="f">
+          <span style="display:block;font-weight:600;font-size:15px;margin-bottom:4px" id="rl"><span class="en">Your rating</span><span class="es">Tu calificación</span></span>
+          <fieldset class="stars" role="radiogroup" aria-labelledby="rl">
+            <input type="radio" name="r" id="r5" value="5"><label for="r5" title="5">★</label>
+            <input type="radio" name="r" id="r4" value="4"><label for="r4" title="4">★</label>
+            <input type="radio" name="r" id="r3" value="3"><label for="r3" title="3">★</label>
+            <input type="radio" name="r" id="r2" value="2"><label for="r2" title="2">★</label>
+            <input type="radio" name="r" id="r1" value="1"><label for="r1" title="1">★</label>
+          </fieldset>
+        </div>
+        <div class="h"><label for="fn"><span class="en">Name (optional)</span><span class="es">Nombre (opcional)</span></label><input id="fn" autocomplete="name"></div>
+        <div class="h"><label for="fp"><span class="en">Phone (optional)</span><span class="es">Teléfono (opcional)</span></label><input id="fp" type="tel" autocomplete="tel"></div>
+        <div class="f"><label for="fm"><span class="en">Your message</span><span class="es">Tu mensaje</span></label><textarea id="fm" rows="5" required></textarea></div>
+        <div class="btns"><button class="btn" type="submit" style="border:0;font:inherit;font-weight:600;cursor:pointer"><span class="en">Send</span><span class="es">Enviar</span></button></div>
+        <p id="st2" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y">2026</span> RA SOLO PAINTING LLC · Pacific Northwest · <a href="https://www.facebook.com/share/1JNe5Q5MZ3/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/rasolopainting?cnvx=MXhqejg4ZGF3aXpueg%3D%3D&utm_source=qr" target="_blank" rel="noopener">Instagram</a></div>
+</footer>
+
+<nav class="bar" aria-label="Quick contact">
+  <a class="btn" href="tel:+13607633948"><span class="en">Call</span><span class="es">Llamar</span></a>
+  <a class="btn" style="background:var(--green);color:#fff" href="https://wa.me/13607633948" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn" style="background:var(--slate);color:var(--onslate)" href="#contact"><span class="en">Estimate</span><span class="es">Estimado</span></a>
+</nav>
+
+<dialog id="dlg"><img id="big" alt=""></dialog>
+
+<script>
+var h=document.documentElement,b=document.getElementById('lang');
+try{var s=localStorage.getItem('l');if(s)h.lang=s}catch(e){}
+b.onclick=function(){h.lang=h.lang=='en'?'es':'en';try{localStorage.setItem('l',h.lang)}catch(e){}};
+var d=document.getElementById('dlg'),g=document.getElementById('big');
+document.querySelectorAll('.grid img').forEach(function(i){i.parentNode.onclick=function(){g.src=i.src;g.alt=i.alt;d.showModal()}});
+var REVIEWS=[];
+(function(){var l=document.getElementById('rvl');if(!REVIEWS.length)return;REVIEWS.forEach(function(r){var c=document.createElement('figure');c.className='rc';var s=document.createElement('div');s.className='st';s.textContent='★★★★★'.slice(0,r.s||5);var q=document.createElement('blockquote');q.textContent=r.t;var p=document.createElement('figcaption');p.textContent=r.n+(r.c?', '+r.c:'');c.append(s,q,p);l.appendChild(c)});document.getElementById('reviews').hidden=false})();
+d.onclick=function(){d.close()};
+var KEY='ef82cf9b-9363-4bee-92ad-c5a9c2c39bb2';
+function wire(fid,sid,subject){var f=document.getElementById(fid),s=document.getElementById(sid),b=f.querySelector('button[type=submit]');
+f.onsubmit=function(ev){ev.preventDefault();var en=h.lang=='en',o={access_key:KEY,subject:subject,from_name:'RA SOLO PAINTING website'};
+f.querySelectorAll('input,select,textarea').forEach(function(el){if(el.type=='radio'){if(el.checked)o.Rating=el.value+'/5';return}var l=f.querySelector('label[for="'+el.id+'"] .en');o[l?l.textContent:el.id]=el.value});
+if(KEY.indexOf('PEGA')==0){s.textContent=en?'Form not connected yet.':'El formulario aún no está conectado.';return}
+b.disabled=true;s.textContent=en?'Sending...':'Enviando...';
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;f.reset();s.textContent=en?'Thank you! We received your message.':'¡Gracias! Recibimos tu mensaje.'}).catch(function(){s.textContent=en?'Could not send. Please call (360) 763-3948.':'No se pudo enviar. Llámanos al (360) 763-3948.'}).then(function(){b.disabled=false})}}
+wire('qf','st','New estimate request');wire('ff','st2','New feedback');
+
+(function(){var sl=document.querySelectorAll('.bgshow .sl'),cap=document.getElementById('cap'),n=0;if(!sl.length)return;
+function show(i){sl.forEach(function(e,k){e.classList.toggle('on',k==i)});var c=sl[i].querySelector('figcaption');if(c&&cap)cap.innerHTML=c.innerHTML}
+show(0);setInterval(function(){n=(n+1)%sl.length;show(n)},5000)})();
+</script>
 </body>
 </html>
